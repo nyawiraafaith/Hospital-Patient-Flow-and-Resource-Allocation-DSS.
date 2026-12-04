@@ -1,21 +1,20 @@
-# Hospital Patient Flow & Resource Allocation DSS (St. Jude's Hospital)
+# Hospital Patient Flow & Resource Allocation DSS: St. Jude's Hospital
  
-**Team:** Faith Mwaniki (671414) | Zamzam Abdikadir (673135) | Istabraq Kulow (669569) | Brian Mutua (672299)
-
----
+**Group Members:** Faith Mwaniki (671414) | Zamzam Abdikadir (673135) | Istabraq Kulow (669569) | Brian Mutua (672299)
 
 ## Problem Statement
 St. Jude's Hospital runs ten clinical departments with 500 active doctors and 850 inpatient beds, yet patient waiting times average over 152 minutes across the facility. Under its current policy, every department receives the exact same staffing allocation regardless of clinical urgency, and patients are seen on a first-come, first-served basis. As a result, life-threatening `Critical` patients wait just as long as routine `Low` severity visits, while long inpatient stays create bed congestion in acute wards.
 
 ## Dataset
-The analysis uses the [Hospital Operations Dataset](https://kaggle.com), which contains 100,000 patient visit records across ten departments (`ICU`, `Emergency`, `Cardiology`, `Neurology`, `Oncology`, `General Surgery`, `Orthopedics`, `Pediatrics`, `Gynecology`, and `Dermatology`) and four triage severity levels (`Critical`, `High`, `Medium`, and `Low`). Each record tracks arrival and discharge dates, waiting duration, length of stay, attending physician, treatment cost, readmission status, and clinical outcome.
+The analysis uses the [Hospital Operations Dataset]([https://kaggle.com](https://www.kaggle.com/datasets/arsalanjamal002/hospital-operations-dataset)), which contains 100,000 patient visit records across ten departments (`ICU`, `Emergency`, `Cardiology`, `Neurology`, `Oncology`, `General Surgery`, `Orthopedics`, `Pediatrics`, `Gynecology`, and `Dermatology`) and four triage severity levels (`Critical`, `High`, `Medium`, and `Low`). Each record tracks arrival and discharge dates, waiting duration, length of stay, attending physician, treatment cost, readmission status, and clinical outcome.
 
 ## Methodology
 Following Herbert Simon's decision-making phases (Intelligence, Design, Choice, and Implementation), the project links four tools into a single workflow:
 
 * **Python & Power Query:** Audited all 100,000 rows for completeness and date accuracy, engineered delay tiers (`normal`, `delayed`, `critical`), and grouped the records into compact departmental, triage, and ward summary tables.
 * **Excel Solver (Simplex LP) & What-If Analysis:** Built three linear optimization models to test physician reallocation, fast-track triage lanes, and ward bed expansion under budget and occupancy caps, followed by a two-variable sensitivity table testing arrival surges (`-10%` to `+20%`) against staffing levels (`450` to `700` doctors).
-* **Power BI Dashboard:** Designed a three-page interactive dashboard (*Executive Overview*, *Detailed Analysis*, and *Decision Support*) so hospital managers can filter bottlenecks and compare optimization scenarios without touching spreadsheets. View the live [Power BI Dashboard Visualizations](https://powerbi.com) directly in your browser.
+* **Power BI Dashboard:** Designed a three-page interactive dashboard (*Executive Overview*, *Detailed Analysis*, and *Decision Support*) so hospital managers can filter bottlenecks and compare optimization scenarios without touching spreadsheets. [Power BI Dashboard Visualizations](https://app.powerbi.com/view?r=eyJrIjoiODQ2Y2ViOTUtMTEyYS00YzE5LWIzZjEtNzliMTdlZGE5ZWQ1IiwidCI6IjE2ZDgzZWU2LTI1NGEtNDY5ZC1hNmNjLTU0ZTJjYTIzMTNlNyIsImMiOjh9
+) 
 
 ## Key Findings
 * **Flat Staffing Bottleneck:** Every department operates with 500 active doctors (20 patients per doctor), leaving wait times stuck between `150.02` and `152.95` minutes across all units.
